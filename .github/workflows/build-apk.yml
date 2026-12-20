@@ -25,7 +25,17 @@ jobs:
           project="$(find /tmp/samanlavi -mindepth 1 -maxdepth 2 -type f -name settings.gradle -printf '%h\n' | head -n1)"
           test -n "$project"
           cp -a "$project"/. .
-          test -f settings.gradle
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+              repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories { google(); mavenCentral() }
+          }
+          rootProject.name = "SamanLaviDental"
+          include(":app")
+          EOF
           test -f app/src/main/java/ir/samanlavi/dental/MainActivity.java
       - name: Set up Java
         uses: actions/setup-java@v4
