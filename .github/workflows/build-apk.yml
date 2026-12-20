@@ -54,6 +54,12 @@ jobs:
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Inspect Gradle files
+        run: |
+          echo '--- root build.gradle ---'
+          cat build.gradle || true
+          echo '--- app/build.gradle ---'
+          cat app/build.gradle
       - name: Build debug APK
         run: gradle :app:assembleDebug --no-daemon
       - name: Upload APK
